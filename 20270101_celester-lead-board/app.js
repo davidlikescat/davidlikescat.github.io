@@ -43,7 +43,7 @@ function post(x){
  const t=el('div');
  const m=el('div');m.append(el('span',x.tag,'eyebrow'),el('span',STAGES[stage(x)],'state'));
  if(x.warn)m.append(el('span','확인 필요','eyebrow warn'));
- t.append(m,el('h3',x.t),el('div',x.n,'name'),el('div',x.st[0],'teaser'));
+ t.append(m,el('h3',x.t),el('div',x.n,'name'),el('div',x.st.find(t=>!t.startsWith('## ')),'teaser'));
  p.append(th,t);return p;
 }
 function hero(badge,title,sub){
@@ -83,7 +83,8 @@ function detail(id){
  if(x.warn)art.append(el('div','확인 필요: '+x.warn,'note'));
  if(x.img&&x.img.length){const p=el('div',null,'pics');x.img.forEach(src=>{const g=el('img');g.src=src;g.alt=x.n;g.onerror=()=>g.remove();p.append(g)});art.append(p)}
  if(x.credit)art.append(a(x.credit.url,x.credit.text,'credit',true));
- x.st.forEach(t=>art.append(el('p',t,'story')));
+ x.st.forEach(t=>art.append(t.startsWith('## ')?el('h2',t.slice(3),'sub'):el('p',t,'story')));
+ if(x.pitch){const n=el('section',null,'pitch');n.append(el('h2','편집장 노트'),el('h4','제목 후보'));const u=el('ul');x.pitch.titles.forEach(v=>u.append(el('li',v)));n.append(u,el('h4','이렇게 풀면 좋습니다'),el('p',x.pitch.angle),el('h4','발행 전 확인'),el('p',x.pitch.check));art.append(n)}
  const l=el('div',null,'links');if(x.u)l.append(a(x.u,'상품 보기','',true));x.s.forEach((s,j)=>l.append(a(s,'출처 '+(j+1),'',true)));art.append(l);
  const box=el('div',null,'manage');box.append(el('div','글감 상태','muted'),chips(STAGES,stage(x),null,k=>{set(x.id,'s',k);render(true)}));
  const note=el('input');note.placeholder='의견이나 메모';note.value=(saved[x.id]&&saved[x.id].m)||'';note.oninput=()=>set(x.id,'m',note.value);
