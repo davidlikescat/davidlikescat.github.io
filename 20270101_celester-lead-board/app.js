@@ -39,9 +39,10 @@ $('veil').onclick=close;
 function post(x){
  const p=a('#p/'+x.id,null,'post');
  let th;
- if(x.img&&x.img.length){th=el('img',null,'thumb');th.src=x.img[0];th.alt='';th.loading='lazy'}else th=el('div',x.word||TYPES[x.type],'thumb word');
+ if(x.img&&x.img.length){th=el('img',null,x.cover?'thumb cover':'thumb');th.src=x.img[0];th.alt='';th.loading='lazy'}else th=el('div',x.word||TYPES[x.type],'thumb word');
  const t=el('div');
  const m=el('div');m.append(el('span',x.tag,'eyebrow'),el('span',STAGES[stage(x)],'state'));
+ if(x.warn)m.append(el('span','확인 필요','eyebrow warn'));
  t.append(m,el('h3',x.t),el('div',x.n,'name'),el('div',x.st[0],'teaser'));
  p.append(th,t);return p;
 }
@@ -57,7 +58,6 @@ function chips(map,current,count,pick){
 function home(){
  const w=WEEKS[WEEKS.length-1];
  view.append(hero(w.label+' · '+w.range,'Celester Lead Board','골프 상품 글감과 선수, 대회 이야기를 주 단위로 모읍니다. 읽고, 고르고, 초안과 발행까지 관리합니다.'));
- (w.notes||[]).forEach(n=>view.append(el('div',n,'note')));
  [['player','선수 이야기'],['tour','투어·대회'],['lead','이번 주 추천 상품']].forEach(([k,title])=>{
   view.append(el('h2',title));
   w.items.filter(x=>x.type===k&&x.def!=='hold').slice(0,3).forEach(x=>view.append(post(x)));
@@ -80,7 +80,9 @@ function detail(id){
  art.append(a('#week/'+w.id,'← '+w.label,'state'));
  const m=el('p');m.style.marginTop='18px';m.append(el('span',x.tag,'eyebrow'));
  art.append(m,el('h1',x.t),el('div',x.n,'name'));
+ if(x.warn)art.append(el('div','확인 필요: '+x.warn,'note'));
  if(x.img&&x.img.length){const p=el('div',null,'pics');x.img.forEach(src=>{const g=el('img');g.src=src;g.alt=x.n;g.onerror=()=>g.remove();p.append(g)});art.append(p)}
+ if(x.credit)art.append(a(x.credit.url,x.credit.text,'credit',true));
  x.st.forEach(t=>art.append(el('p',t,'story')));
  const l=el('div',null,'links');if(x.u)l.append(a(x.u,'상품 보기','',true));x.s.forEach((s,j)=>l.append(a(s,'출처 '+(j+1),'',true)));art.append(l);
  const box=el('div',null,'manage');box.append(el('div','글감 상태','muted'),chips(STAGES,stage(x),null,k=>{set(x.id,'s',k);render(true)}));
@@ -102,9 +104,9 @@ function draft(){
  });
  view.append(el('h2','써 둔 원고'));
  [['1월 2주차 초안 7건','https://davidlikescat.github.io/20261231_celester-jan-week2-preview/'],
-  ['노리턴클럽 헤드커버 샘플 (재고 확인 필요)','https://davidlikescat.github.io/20270101_celester-noreturnclub-headcover-sample/'],
+  ['노리턴클럽 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-noreturnclub-headcover-sample/','2월 2일 발행 전에 상품 재고를 다시 봐야 합니다.'],
   ['썬마운틴 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-sunmountain-headcover-sample/']]
- .forEach(([t,u])=>{const l=a(u,null,'post',true);l.append(el('h3',t));view.append(l)});
+ .forEach(([t,u,w])=>{const l=a(u,null,'post',true),b=el('div');b.append(el('h3',t));if(w)b.append(el('div','확인 필요: '+w,'note'));l.append(b);view.append(l)});
 }
 function backup(){
  view.append(hero('설정','백업·옮기기','상태와 메모는 이 기기의 브라우저에만 저장됩니다. 다른 기기나 다른 사람에게 넘길 때 아래 글을 복사해 붙여 넣으세요.'));
