@@ -22,7 +22,8 @@ article{max-width:832px;margin:0 auto 28px;background:#fff;border-radius:22px;ov
 .eyebrow{font-size:13px;font-weight:600;color:var(--blue)}
 h3{font-size:clamp(23px,4vw,30px);letter-spacing:-.022em;line-height:1.3;margin:6px 0 4px}
 .name{color:var(--sub);font-size:15px}
-.lead{font-size:18px;line-height:1.6;margin:18px 0 6px}
+.story{font-size:17px;line-height:1.85;letter-spacing:-.005em;margin-top:20px}
+.links{margin-top:22px!important}
 dl{margin-top:16px}
 dl div{border-top:1px solid var(--line);padding:14px 0}
 dt{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:3px}
@@ -40,7 +41,7 @@ textarea{display:block;width:calc(100% - 28px);max-width:832px;margin:20px auto;
 </head>
 <body>
 <header>
-<h1>셀레스터 글감 보드</h1>
+<h1>Celester Lead Board</h1>
 <p>2027년 1월 1일 수집, 최근 90일 해외 골프 아이템.<br>동균님, 마음에 드는 글감을 골라 주세요. 아래 '선택 결과 복사'를 눌러 보내 주시면 됩니다.</p>
 <p>내부 검토용입니다. 사진은 사용 허락 전이라 발행에 쓸 수 없습니다. 국내 판매는 브랜드별 검색 1회 기준이고, 한국 배송 여부는 확인 전입니다.</p>
 </header>
@@ -53,103 +54,33 @@ const GI='https://thegrassyissue.com/drops/favorite-golf-collabs-november-2026';
 const GG='https://thegrassyissue.com/drops/golf-gift-guide-2026-statement-pieces-colorways-splurges';
 const D=[
 {g:'A',tag:'먼저 추천 · 사연',t:'아이들이 직접 그린 헤드커버, 수익금은 전부 기부',n:'Sugarloaf Social Club x First Tee 헤드커버 3종',p:'USD 100~105',img:['pftmal-1','pftbrl-1','pftbld-1'].map(x=>C+x+'.jpg'),
-lead:'대학 친구들의 단체 대화방에서 시작한 골프 브랜드가, 주니어 골프 프로그램 First Tee 아이들에게 디자인을 맡겼습니다.',
-why:'커버마다 그린 아이의 이름이 붙어 있습니다. Camille는 클럽 샌드위치 위에서 퍼팅하는 골퍼를, Julien은 뉴욕 스카이라인과 "The Future of the Game" 문구를, Riya는 연보라 바탕의 꽃을 그렸습니다.',
-story:'Sugarloaf Social Club은 골프 이야기를 나누며 연락을 이어 가려던 대학 친구들이 모자와 셔츠를 팔면서 브랜드가 됐습니다. 대표는 Ian Gilley이고 버지니아 McLean에 있습니다.',
-player:'프로 선수 연관은 확인된 것이 없습니다. 디자이너가 주니어들입니다.',
-rare:'9월 13일 출시한 협업입니다. 한정 수량 표기는 없습니다. 11/3 기준 재고 있음.',
-check:'현재 재고, 아이들의 나이.',u:'https://sugarloafsocialclub.com/products/ssc-x-first-tee-barrel-driver-cover',s:[GI,'https://thegrassyissue.com/drops/brand-to-know-sugarloaf-social-club']},
+st:["동균님, 이건 상품보다 사연이 먼저 읽히는 글감입니다. 커버에 그려진 그림은 브랜드 디자이너가 아니라 주니어 골프 프로그램 First Tee의 아이들이 직접 그렸습니다. 커버마다 그린 아이의 이름이 붙어 있는데, Camille는 클럽 샌드위치 위에서 퍼팅하는 골퍼를, Julien은 뉴욕 스카이라인에 \"The Future of the Game\"이라는 문구를, Riya는 연보라 바탕에 꽃을 담았습니다. 수익금은 전부 First Tee로 갑니다.", "아이들에게 붓을 맡긴 곳은 Sugarloaf Social Club입니다. 골프 이야기를 하며 연락을 이어 가려던 대학 친구들이 모자와 셔츠를 팔다가 브랜드가 됐고, 지금은 Ian Gilley가 버지니아 McLean에서 이끌고 있습니다. 가격도 100~105달러라 부담이 적어서, 새해 첫 상품 글로 따뜻하게 열기 좋습니다.", "9월 13일에 나왔고 11월 3일까지는 재고가 있었습니다. 프로 선수와의 연관이나 한정 수량은 확인된 것이 없으니, 희소성보다 사연으로 밀어야 합니다. 발행 전에 현재 재고를 다시 보겠습니다."],u:'https://sugarloafsocialclub.com/products/ssc-x-first-tee-barrel-driver-cover',s:[GI,'https://thegrassyissue.com/drops/brand-to-know-sugarloaf-social-club']},
 {g:'A',tag:'먼저 추천 · 희소성',t:'세인트앤드루스 캐디의 가방에서 시작해, 스코틀랜드 원단을 입은 번호 에디션',n:'MacKenzie x Fyfe 23rd, 24th Edition 캐리백',p:'USD 888 (23rd) / 1,161 (24th)',img:['pf24-1','pf23-1'].map(x=>C+x+'.jpg'),
-lead:'오리건의 수작업 가방 공방 MacKenzie와 스코틀랜드 Fife의 Fyfe가 에디션 번호를 붙여 내는 캐리백입니다.',
-why:'원단과 디자인은 Fyfe가, 제작은 MacKenzie가 맡습니다. 24th는 그린 가죽에 마호가니 트림, 해리스 트위드 안감이고, 23rd는 검정 왁스 캔버스에 태닝 가죽과 타탄 안감입니다.',
-story:'MacKenzie는 1985년 세인트앤드루스에 간 미국인 형제가 캐디 Rick MacKenzie의 가죽 가방에서 영감을 받아 시작했습니다. Fyfe를 만든 Neil Rennie는 스코틀랜드 프로숍에 스코틀랜드다운 물건이 없다는 점에서 출발했다고 설명합니다.',
-player:'선수 연관은 확인된 것이 없습니다. 대신 캐디 이야기가 있습니다.',
-rare:'번호 에디션입니다(수량은 미공개). 24th는 1차분이 품절되고 2027년 1월 예약을 받았습니다(11/3 기준). Fyfe는 다음 협업을 2027년 3월로 안내합니다.',
-check:'24th 예약이 아직 열려 있는지, 23rd 재고.',u:'https://fyfegolf.com/products/mackenzie-golf-bag-x-fyfe-24th-edition',s:[GI,'https://thegrassyissue.com/drops/brand-to-know-fyfe-golf','https://www.mackenziegolfbags.com/about/the-mackenzie-story/']},
+st:["1985년, 미국에서 세인트앤드루스로 건너간 형제가 캐디 Rick MacKenzie가 메고 있던 가죽 가방을 보고 마음을 빼앗겼습니다. 그렇게 시작한 곳이 오리건의 수작업 가방 공방 MacKenzie입니다. 그 가방이 이번에는 다시 스코틀랜드 원단을 입었습니다.", "상대는 Fife의 Fyfe입니다. 창업자 Neil Rennie는 스코틀랜드 프로숍에 정작 스코틀랜드다운 물건이 없다는 데서 브랜드를 시작했다고 합니다. 원단과 디자인은 Fyfe가, 제작은 MacKenzie가 맡고 에디션마다 번호를 붙입니다. 24번째는 그린 가죽과 마호가니 트림에 해리스 트위드 안감(1,161달러), 23번째는 검정 왁스 캔버스와 태닝 가죽에 타탄 안감(888달러)입니다.", "고객에게 \"다음 번호는 기다려야 합니다\"라고 말할 수 있는 상품입니다. 24번째는 1차분이 품절돼 2027년 1월 예약을 받았고, 다음 협업은 3월로 안내돼 있습니다. 수량은 공개되지 않았고 재고는 11월 3일 기준이라, 예약이 아직 열려 있는지부터 확인하겠습니다."],u:'https://fyfegolf.com/products/mackenzie-golf-bag-x-fyfe-24th-edition',s:[GI,'https://thegrassyissue.com/drops/brand-to-know-fyfe-golf','https://www.mackenziegolfbags.com/about/the-mackenzie-story/']},
 {g:'A',tag:'먼저 추천 · 창업자 이야기',t:'프로 전향 대신 헤드커버를 택한 아마추어 고수',n:'Tremont Sporting Co. x Après-Golf 헤드커버',p:'USD 128~138',img:['pdiam-1','pmossy-1','piwn-1'].map(x=>C+x+'.jpg'),
-lead:'Tremont는 대학 기숙사에서 맞춤 모자를 만들던 Christian Cavaliere가 키운 브랜드입니다. 그는 수준 높은 아마추어 골퍼이기도 합니다.',
-why:'다이아몬드 스티치를 넣은 갈색 통가죽, Nantucket Red 글자를 올린 이끼색 왁스 캔버스, "I will not Après-Golf" 문구 가죽의 세 가지입니다. 안감은 화려한 색의 플리스입니다.',
-story:'Boston College 재학 중 모자 사업으로 시작해, 코로나 때 부모님 집으로 옮기면서 헤드커버를 만들었습니다. 프로 전향을 접고 2021년 가을부터 사업에 전념했습니다. 지금은 500곳이 넘는 골프장과 거래한다고 알려져 있습니다.',
-player:'창업자 본인이 경기 출전 아마추어입니다. 프로 선수 사용 사례는 확인된 것이 없습니다.',
-rare:'9월 말 출시한 협업입니다. 한정 수량 표기는 없습니다. 11/3 기준 재고 있음.',
-check:'현재 재고. Après-Golf 창업 배경은 찾지 못했습니다.',u:'https://apresgolf.com/products/diamond-stitch-leather-tremont-x-apres-golf',s:[GI,'https://golf.com/news/christian-cavaliere-tremont-sporting-co-us-am/','https://www.globalgolfpost.com/biz/road-less-traveled/']},
+st:["이 브랜드는 만든 사람이 글이 됩니다. Christian Cavaliere는 Boston College 기숙사에서 맞춤 모자를 만들다가, 코로나로 부모님 집에 돌아가면서 헤드커버를 만들기 시작했습니다. 본인도 수준 높은 아마추어 골퍼인데, 프로 전향을 접고 2021년 가을부터 이 일에 전념했습니다. 지금은 500곳이 넘는 골프장과 거래한다고 알려져 있습니다.", "이번에는 \"라운드 뒤의 라운드\"를 내세우는 Après-Golf와 손잡았습니다. 다이아몬드 스티치를 넣은 갈색 통가죽, Nantucket Red 글자를 올린 이끼색 왁스 캔버스, \"I will not Après-Golf\"를 새긴 가죽까지 세 가지이고, 안에는 화려한 색의 플리스를 댔습니다. 점잖은 겉과 장난스러운 속이 같이 있는 커버입니다.", "128~138달러이고 11월 3일까지 재고가 있었습니다. 한정 수량 표기나 프로 선수 사용 사례는 확인하지 못했고, Après-Golf의 창업 배경도 찾지 못했습니다."],u:'https://apresgolf.com/products/diamond-stitch-leather-tremont-x-apres-golf',s:[GI,'https://golf.com/news/christian-cavaliere-tremont-sporting-co-us-am/','https://www.globalgolfpost.com/biz/road-less-traveled/']},
 {g:'A',tag:'브랜드 이야기',t:'아버지와 삼촌들의 말버릇이 브랜드 이름이 된 필리핀계 골프웨어',n:'Paré x Bluetross 헤드커버, Paré x Minted Greens 마작 세트',p:'커버 USD 150~170 / 마작 350',img:['pdrv-1','pblade-1','pmahj-1'].map(x=>C+x+'.jpg'),
-lead:'대학 골프 선수였던 필리핀계 미국인 Matt Sakdalan이 만든 Paré는 "골프에 정해진 차림은 없다"를 내세웁니다.',
-why:'가죽 커버로 알려진 Bluetross가 처음 만든 왁스 캔버스 커버입니다. 쓸수록 색이 짙어집니다. 마작 세트는 가족에게 마작을 가르쳐 준 고인이 된 삼촌에게 바치는 144개 타일 세트입니다.',
-story:'이름은 아버지와 삼촌들이 필드에서 쓰던 타갈로그어 속어에서 왔고, 골프의 par와도 겹칩니다. 로고는 어린 시절의 창업자가 퍼팅하는 모습입니다. 파리 패션위크에 초청받은 이력이 있습니다.',
-player:'창업자가 대학 선수 출신입니다. 프로 선수 연관은 확인된 것이 없습니다.',
-rare:'한정 수량 표기는 없습니다. 11/3 기준 재고 있음.',
-check:'현재 재고. 마작 세트는 골프용품이 아니라 글 성격이 달라집니다.',u:'https://pare.golf/products/pare-x-bluetross-driver-headcover',s:[GI,'https://thegrassyissue.com/drops/brand-to-know-pare-golf','https://www.gordon.edu/stories/matt-sakdalans-pare-brings-golf-apparel-to-paris-fashion-week']},
+st:["Paré라는 이름은 창업자의 아버지와 삼촌들이 필드에서 쓰던 타갈로그어 말에서 왔습니다. 골프의 par와도 겹치지요. 로고 속 퍼팅하는 꼬마는 어린 시절의 창업자 Matt Sakdalan입니다. 대학 골프 선수였던 그는 \"골프에 정해진 차림은 없다\"는 생각으로 필리핀 문화를 골프웨어에 담았고, 파리 패션위크에도 초청받았습니다.", "소개할 상품은 두 가지입니다. 하나는 가죽 커버로 알려진 Bluetross가 처음으로 왁스 캔버스를 써서 만든 헤드커버입니다. 쓸수록 색이 짙어지고 길이 듭니다(150~170달러). 다른 하나는 가족에게 마작을 가르쳐 준 고인이 된 삼촌에게 바치는 144개 타일 세트입니다(350달러). 마작은 골프용품이 아니지만 브랜드의 마음을 보여 주는 대목이라, 글 뒷부분에 곁들이기 좋습니다.", "11월 3일까지는 재고가 있었습니다. 한정 수량과 프로 선수 연관은 확인된 것이 없습니다."],u:'https://pare.golf/products/pare-x-bluetross-driver-headcover',s:[GI,'https://thegrassyissue.com/drops/brand-to-know-pare-golf','https://www.gordon.edu/stories/matt-sakdalans-pare-brings-golf-apparel-to-paris-fashion-week']},
 {g:'A',tag:'이색 협업',t:'줄 서서 사는 버번과 퍼터 장인의 만남',n:'Old Rip Van Winkle x Bettinardi 퍼터 커버',p:'USD 150',img:['prvwb-1','prvwm-1'].map(x=>C+x+'.jpg'),
-lead:'일리노이의 퍼터 제작사 Bettinardi가 희귀 버번으로 유명한 Van Winkle 가문의 증류소와 만든 컬렉션입니다.',
-why:'빛바랜 크림색 바탕에 증류소의 오크통을 그린 커버입니다.',
-story:'같은 컬렉션의 퍼터에는 실제 버번 오크통 나무를 박았습니다. 한 모델은 전 세계 20개, 다른 모델은 98개였습니다.',
-player:'이 커버와 선수의 연관은 확인된 것이 없습니다.',
-rare:'퍼터는 하루 만에 소진됐고 커버는 남아 있었습니다(11/3 기준). 커버의 한정 수량 표기는 없습니다.',
-check:'커버 재고, Bettinardi 국내 유통사의 취급 여부.',u:'https://bettinardi.com/products/old-rip-van-winkle-x-bettinardi-barrels-blade-putter-headcover',s:[GI,'https://thegolfwire.com/bettinardi-golf-old-rip-van-winkle-generations-together']},
+st:["골프와 버번을 좋아하는 고객이라면 그냥 지나치기 어려운 조합입니다. 일리노이의 퍼터 제작사 Bettinardi가, 줄을 서야 살 수 있다는 Van Winkle 증류소와 컬렉션을 냈습니다. 퍼터에는 실제 버번 오크통 나무를 박았고, 한 모델은 전 세계 20개, 다른 모델은 98개만 만들었습니다. 이 퍼터들은 하루 만에 사라졌습니다.", "다행히 같은 컬렉션의 커버는 남아 있었습니다. 빛바랜 크림색 바탕에 증류소의 오크통을 그린 150달러짜리입니다. \"퍼터는 놓쳤어도 이야기는 가질 수 있다\"는 흐름으로 풀 수 있습니다.", "다만 커버는 11월 3일 기준 재고이고 커버 자체의 한정 표기는 없습니다. 선수 연관도 확인되지 않았습니다. Bettinardi는 국내 유통사가 취급하는지도 확인하겠습니다."],u:'https://bettinardi.com/products/old-rip-van-winkle-x-bettinardi-barrels-blade-putter-headcover',s:[GI,'https://thegolfwire.com/bettinardi-golf-old-rip-van-winkle-generations-together']},
 {g:'A',tag:'지역 협업',t:'번아웃을 겪은 디자이너의 브랜드가 라스베이거스 명문 코스와 만든 재킷',n:'Wynn x Gumtree Golf & Nature Club 립스탑 워크 재킷',p:'USD 345',img:['https://images.squarespace-cdn.com/content/v1/62df2055174c772d5220ba18/64b6f286-02a1-4805-ab45-7eecb002b560/GGNCxWYNN_CAMPING5.jpg'],
-lead:'브루클린의 Gumtree는 버려지는 원단을 되살려 골프용품을 만드는 작은 브랜드입니다.',
-why:'라스베이거스 Wynn Golf Club과의 협업으로, 사막 속 오아시스 같은 코스를 주제로 했습니다.',
-story:'크리에이티브 디렉터이자 사진가인 Karsten Jurkschat이 업계에서 번아웃을 겪은 뒤 시작했습니다. 이 브랜드의 헤드커버는 낡은 퀼트, 캠핑 텐트, 낚시 장화 원단으로 만듭니다(재킷 소재 설명은 아닙니다).',
-player:'선수 연관은 확인된 것이 없습니다.',
-rare:'10월 23일 출시. 한정 수량 표기는 없습니다. 1/1에 장바구니 담기 표시를 확인했습니다.',
-check:'재킷 소재, 사이즈표, 남은 사이즈.',u:'https://www.gumtreegolfandnature.com/shop/p/wynn-golf-club-work-jacket',s:[GG,'https://thegrassyissue.com/drops/new-golf-drops-malbon-gumtree-mogshade']},
+st:["Gumtree의 주인 Karsten Jurkschat은 크리에이티브 디렉터이자 사진가였습니다. 업계에서 번아웃을 겪은 뒤 브루클린에서 이 작은 브랜드를 시작했고, 낡은 퀼트와 캠핑 텐트, 낚시 장화 원단으로 헤드커버를 만들어 왔습니다. 남과 같은 물건이 나오기 어려운 방식입니다.", "그런 브랜드가 라스베이거스의 Wynn Golf Club과 만나, 사막 속 오아시스 같은 코스를 주제로 컬렉션을 냈습니다. 그중 립스탑 워크 재킷(345달러)은 소개한 매체가 이번 협업에서 입어야 할 옷으로 꼽았습니다. 10월 23일에 나왔고 1월 1일에도 장바구니에 담을 수 있었습니다.", "헤드커버의 재활용 원단 이야기가 재킷에도 해당하는지는 확인되지 않았습니다. 소재와 사이즈, 남은 재고를 더 봐야 합니다."],u:'https://www.gumtreegolfandnature.com/shop/p/wynn-golf-club-work-jacket',s:[GG,'https://thegrassyissue.com/drops/new-golf-drops-malbon-gumtree-mogshade']},
 {g:'A',tag:'퍼블릭 코스 문화',t:'뉴욕 퍼블릭 코스에서 다시 골프를 만난 사람의 패치워크 조끼',n:'AKASHI-KAMA x Public Drip 스윙 베스트',p:'USD 140',img:['https://thegrassyissue.com/images/gift-guide-2b/publicdrip-swing-vest-patchwork-2.jpg'],
-lead:'Neil Tan은 2020년 브롱크스의 퍼블릭 코스에서 골프를 다시 시작하고 Public Drip을 만들었습니다.',
-why:'일본계 미국인 Alec Nakashima의 브랜드 AKASHI-KAMA가 원단을 댄 패치워크 조끼입니다. 매체는 매장에서 가장 튀는 옷이라고 소개합니다.',
-story:'이름은 도시의 공공 공간을 좋아하는 데서 왔습니다. 창업자는 10대 스케이트보더 시절 직접 만든 티셔츠를 차 트렁크에서 팔았습니다.',
-player:'선수 연관은 확인된 것이 없습니다.',
-rare:'10월 23일 출시한 3종 협업 중 하나입니다. 한정 수량 표기는 없습니다. 11/9 기준 주문 가능.',
-check:'현재 재고, 소재, 사이즈.',u:'https://publicdrip.com/products/swing-vest-patchwork',s:[GG,'https://golf.com/gear/golf-apparel/story-behind-golf-brand-public-drip/']},
+st:["Neil Tan은 2020년 뉴욕 브롱크스의 퍼블릭 코스에서 골프를 다시 만났습니다. 공공 공간에 대한 애정을 담아 브랜드 이름을 Public Drip이라 지었지요. 10대 스케이트보더 시절에는 직접 만든 티셔츠를 차 트렁크에서 팔던 사람입니다. 비싼 회원제 골프와는 다른 결의 이야기라 읽는 맛이 있습니다.", "이번 패치워크 스윙 베스트는 일본계 미국인 Alec Nakashima의 브랜드 AKASHI-KAMA가 원단을 댔습니다. 매체가 매장에서 가장 튀는 옷이라고 소개할 만큼 개성이 강하고, 가격은 140달러입니다.", "10월 23일에 나온 3종 협업 중 하나이고 11월 9일에는 주문할 수 있었습니다. 한정 표기나 선수 연관은 확인되지 않았고, 소재와 사이즈도 확인이 필요합니다."],u:'https://publicdrip.com/products/swing-vest-patchwork',s:[GG,'https://golf.com/gear/golf-apparel/story-behind-golf-brand-public-drip/']},
 {g:'A',tag:'신상 · 1월 7일 출시',t:'화제의 퍼터 L.A.B.에 NBA 8개 팀을 입혔다',n:'L.A.B. Golf x NBA VZN.1i 퍼터',p:'USD 1,500',img:['https://golf.com/wp-content/uploads/2026/12/LAB-Golf-NBA-collab.webp'],
-lead:'L.A.B.은 Lie Angle Balance의 약자입니다. 임팩트 때 퍼터 페이스가 비틀리려는 성질을 줄였다는 특허 설계로 알려졌습니다.',
-why:'팀마다 색과 무늬가 다릅니다. 워리어스는 금문교, 닉스는 뉴욕 지도, 셀틱스는 클로버와 켈틱 매듭을 넣었고 전용 커버와 그립이 함께 옵니다.',
-story:'2018년에 퍼터를 처음 냈고, 이후 다른 회사들이 비슷한 설계를 따라 만들 만큼 주목받았습니다.',
-player:'J.J. Spaun이 2026년 Valero Texas Open에서 L.A.B.의 DF3로 우승했습니다. 이번 NBA 모델(VZN.1i)과는 다른 퍼터이고, 이후 다른 퍼터로 바꾼 경기도 있습니다.',
-rare:'매체는 극소량 생산이라고 전합니다(수량 미공개). 예약 판매 중이고 1월 7일 출시합니다(12/26 기사).',
-check:'L.A.B. 국내 유통사의 취급 여부, 팀별 재고.',u:'https://fairwayjockey.com/collections/l-a-b-golf-x-nba-putters',s:['https://golf.com/gear/putters/lab-golf-x-nba-putters-available-pre-order/','https://www.golfmonthly.com/news/every-winning-putter-used-throughout-the-2026-pga-tour-season']},
+st:["시의성으로는 이번 목록에서 가장 앞섭니다. 1월 7일에 출시하는 L.A.B. Golf의 NBA 에디션입니다. L.A.B.은 Lie Angle Balance의 약자로, 2018년에 첫 퍼터를 낸 뒤 임팩트 때 페이스가 비틀리려는 성질을 줄인 특허 설계로 주목받았고 다른 회사들이 따라 만들 정도가 됐습니다. 2026년 Valero Texas Open에서는 J.J. Spaun이 이 회사의 DF3로 우승했습니다.", "이번에는 VZN.1i 헤드에 8개 팀을 입혔습니다. 워리어스는 금문교, 닉스는 뉴욕 지도, 셀틱스는 클로버와 켈틱 매듭을 넣었고 전용 커버와 그립이 함께 옵니다. 농구 팬인 골퍼에게는 설명이 길게 필요 없는 상품입니다. 매체는 극소량 생산이라고 전합니다.", "1,500달러이며 예약 판매 중입니다. Spaun이 쓴 퍼터는 이번 모델과 다르고 이후 다른 퍼터를 쓴 경기도 있으니, 글에서 섞어 쓰면 안 됩니다. 수량은 공개되지 않았고, 국내 유통사 취급 여부를 확인해야 합니다."],u:'https://fairwayjockey.com/collections/l-a-b-golf-x-nba-putters',s:['https://golf.com/gear/putters/lab-golf-x-nba-putters-available-pre-order/','https://www.golfmonthly.com/news/every-winning-putter-used-throughout-the-2026-pga-tour-season']},
 {g:'A',tag:'소규모 공방',t:'금방 망가지거나 볼품없거나, 둘 다 싫어서 만든 커버',n:'Bluegrass Fairway Redan 블랙워치 퍼터 커버',p:'USD 80',img:[],
-lead:'켄터키 Louisville의 작은 팀이 손으로 만드는 가죽, 캔버스 액세서리입니다.',
-why:'블랙워치 타탄 무늬의 왁스 캔버스 말렛 커버입니다.',
-story:'멋있지만 금방 망가지거나 오래가지만 볼품없는 액세서리에 질려 시작했다고 설명합니다(브랜드 주장).',
-player:'선수 연관은 확인된 것이 없습니다.',
-rare:'한정품이 아닙니다. 1/1에 구매 가능 표시를 확인했습니다.',
-check:'사진, 한국 배송.',u:'https://www.bluegrassfairway.com/products/redan-mallet-putter-cover-in-blackwatch-waxed-canvas-bourbon-leather',s:['https://www.bluegrassfairway.com/pages/about-us']},
+st:["켄터키 Louisville의 작은 팀이 만드는 커버입니다. 멋있으면 금방 망가지고, 튼튼하면 볼품없는 액세서리에 질려서 시작했다고 브랜드는 말합니다. 골퍼라면 한 번쯤 해 본 불평이라 도입부로 쓰기 좋습니다.", "상품은 블랙워치 타탄 왁스 캔버스로 만든 말렛 퍼터 커버이고 80달러입니다. 큰 화제성은 없지만 부담 없이 권할 수 있어, 비싼 상품 사이에 넣으면 균형이 맞습니다.", "1월 1일에 구매 가능 표시를 확인했습니다. 한정품이 아니고 선수 연관도 없습니다. 사진과 한국 배송은 아직 확인하지 못했습니다."],u:'https://www.bluegrassfairway.com/products/redan-mallet-putter-cover-in-blackwatch-waxed-canvas-bourbon-leather',s:['https://www.bluegrassfairway.com/pages/about-us']},
 {g:'A',tag:'영국 · 1인 공방',t:'캐디로 일하는 미대 출신 장인이 혼자 만드는 브랜드',n:'Hame Golf Old Tom 구리 볼마커',p:'GBP 25',img:[],
-lead:'Glasgow School of Art를 나온 Robbie Spriddle이 스코틀랜드 Fife에서 혼자 운영합니다.',
-why:'손으로 만든 구리 볼마커에 원하는 문구를 새길 수 있습니다(브랜드 주장).',
-story:'골프와 미술을 함께 담은 작업을 하고 싶어 시작했습니다. 창업자는 지금도 East Neuk 지역에서 캐디로 일합니다. 트위드, 타탄 헤드커버도 만듭니다.',
-player:'프로 선수 연관은 확인된 것이 없습니다.',
-rare:'한정품이 아닙니다. 1/1에 품절 표시가 없었습니다.',
-check:'상품 상세, 사진, 한국 배송.',u:'https://hamegolf.com/products/old-tom-copper-marker',s:['https://thewanderinggolfers.com/hame-golf-headcover/','https://hamegolf.com/']},
+st:["만드는 사람이 한 명입니다. Glasgow School of Art를 나온 Robbie Spriddle이 골프와 미술을 함께 담고 싶어 Fife에서 혼자 시작했고, 지금도 East Neuk에서 캐디로 일합니다. 낮에는 코스를 걷고, 작업실에서는 골프 물건을 만드는 사람입니다.", "소개할 것은 Old Tom 구리 볼마커입니다. 손으로 만들고 원하는 문구를 새겨 준다고 하며 25파운드입니다. 트위드와 타탄 헤드커버도 만드니, 반응이 좋으면 후속 글로 이어 갈 수 있습니다.", "1월 1일에 품절 표시는 없었습니다. 수작업과 각인은 브랜드 설명이고, 한정품이나 프로 선수 연관은 아닙니다. 상품 상세와 사진, 한국 배송을 더 확인하겠습니다."],u:'https://hamegolf.com/products/old-tom-copper-marker',s:['https://thewanderinggolfers.com/hame-golf-headcover/','https://hamegolf.com/']},
 {g:'B',tag:'보류 · 국내 매장',t:'런던 패션 감각을 입은 미국 가방 명가의 한정판',n:'Sun Mountain x Manors 스탠드백, 트래블백',p:'USD 325 / 500',img:['pe25-1','pcg3-1'].map(x=>C+x+'.jpg'),
-lead:'몬태나 Missoula의 가방 회사 Sun Mountain과 런던 브랜드 Manors의 협업입니다.',
-why:'Manors의 물결 모노그램을 두 가방에 입혔습니다.',
-story:'"골프가 새로운 곳으로 데려다줘야 한다"는 생각을 담았다고 소개합니다.',
-player:'선수 연관은 확인된 것이 없습니다.',
-rare:'두 제품 모두 한정판입니다(수량 미공개). 11/9 출고 예정이었습니다.',
-check:'Manors는 서울에 매장이 있어 국내 판매 여부를 먼저 확인해야 합니다.',u:'https://sunmountain.com/products/sun-mountain-x-manors-e-2-5-stand-bag',s:[GI]},
+st:["몬태나 Missoula의 가방 회사 Sun Mountain이 런던 패션 브랜드 Manors와 만났습니다. \"골프가 새로운 곳으로 데려다줘야 한다\"는 생각을 담아 스탠드백(325달러)과 트래블백(500달러)에 Manors의 물결 모노그램을 입혔습니다. 여행 골프를 준비하는 고객에게 잘 맞고, 두 제품 모두 한정판입니다.", "보류한 이유는 국내 판매입니다. Manors는 서울에 매장이 있어 이 가방을 국내에서 살 수 있는지 먼저 봐야 합니다. 11월 9일 출고 예정이었고 수량은 공개되지 않았으며 선수 연관은 없습니다."],u:'https://sunmountain.com/products/sun-mountain-x-manors-e-2-5-stand-bag',s:[GI]},
 {g:'B',tag:'보류 · 타이거 우즈',t:'타이거 우즈의 브랜드가 만든, 빛에 따라 색이 변하는 백',n:'Sun Day Red x VESSEL Venom XV 스탠드백, 커버',p:'USD 90~548',img:['ppv-1','phset-1'].map(x=>C+x+'.jpg'),
-lead:'Sun Day Red는 타이거 우즈의 브랜드입니다.',
-why:'햇빛에 따라 색이 달라지는 검정 인조가죽에 호랑이 로고를 눌러 넣었습니다.',
-story:'우즈의 메이저 15승을 기리는 디테일을 담았다고 소개됩니다.',
-player:'브랜드 소유 관계입니다. 우즈가 이 가방을 경기에서 썼다는 근거는 없습니다.',
-rare:'9월 28일 출시. 11/3 기준 재고 있음.',
-check:'VESSEL 국내 유통 여부.',u:'https://vesselgolf.com/products/sun-day-red-x-vessel-player-v-stand-venom-black',s:[GI]},
+st:["타이거 우즈의 브랜드 Sun Day Red가 가방 회사 VESSEL과 만든 컬렉션입니다. 검정 인조가죽이 햇빛을 받으면 색이 달라지고, 호랑이 로고를 눌러 넣었습니다. 우즈의 메이저 15승을 기리는 디테일도 담았다고 소개됩니다. 스탠드백은 548달러, 블레이드 커버는 90달러부터입니다.", "이름값은 충분하지만 VESSEL의 국내 유통 여부를 확인해야 해서 보류했습니다. 우즈의 브랜드일 뿐 우즈가 이 가방을 경기에서 썼다는 근거는 없습니다. 9월 28일에 나왔고 11월 3일까지 재고가 있었습니다."],u:'https://vesselgolf.com/products/sun-day-red-x-vessel-player-v-stand-venom-black',s:[GI]},
 {g:'B',tag:'보류 · 스테픈 커리',t:'커리의 주니어 골프 투어를 후원하는 컬렉션',n:'Curry x VESSEL 컬렉션',p:'가격 미확인',img:['https://www.golfgetup.com/wp-content/uploads/2026/10/Vessel_Steph_Curry.jpg'],
-lead:'다양한 배경의 학생 선수에게 기회를 주는 Curry의 Underrated Golf Tour를 후원하는 협업입니다.',
-why:'백, 백팩, 더플, 장갑, 타월로 구성됩니다. Player Air 백은 기존 모델보다 약 30% 가볍습니다.',
-story:'슬로건은 "Change the Game for Good"입니다.',
-player:'Curry 이름과 로고의 협업입니다. 본인의 사용 근거는 기사에 없습니다.',
-rare:'한정 컬렉션이라는 매체 설명입니다.',
-check:'가격, 재고, 국내 유통.',u:'https://vesselgolf.com/collections/curry-x-vessel-collection',s:['https://www.golfgetup.com/the-complete-guide-to-the-steph-curry-x-vessel-collection-in-support-of-the-underrated-golf-tour/']},
+st:["Stephen Curry의 이름을 단 VESSEL 컬렉션입니다. 다양한 배경의 학생 선수에게 기회를 주려는 Underrated Golf Tour를 후원하고, \"Change the Game for Good\"을 내걸었습니다. 백과 백팩, 더플, 장갑, 타월로 구성되며 Player Air 백은 기존 모델보다 약 30% 가볍다고 합니다. 매체는 한정 컬렉션이라고 소개합니다.", "취지는 좋은 글감이지만 가격과 재고, 국내 유통을 아직 확인하지 못했습니다. Curry 본인이 이 제품들을 쓴다는 근거도 기사에는 없습니다."],u:'https://vesselgolf.com/collections/curry-x-vessel-collection',s:['https://www.golfgetup.com/the-complete-guide-to-the-steph-curry-x-vessel-collection-in-support-of-the-underrated-golf-tour/']},
 {g:'B',tag:'보류 · 국내 공식 유통 브랜드',t:'웹사이트와 매장에서만 파는 크로커 무늬 가죽 투어백',n:'G/FORE 2027 LTD 크로커 엠보 투어백',p:'가격 미확인',img:['https://www.golfgetup.com/wp-content/uploads/2026/10/Ltd_Edition_GFORE_Tour_Bag.jpg'],
-lead:'100% 가죽에 악어 무늬를 눌러 넣은 2027년 한정판입니다.',
-why:'수납 8칸, 6분할 상단, 전용 레인후드를 갖췄고 자수를 추가할 수 있습니다.',
-story:'장비도 옷만큼 갖춰 보이기를 원하는 골퍼를 위한 가방이라고 소개됩니다.',
-player:'선수 연관은 확인된 것이 없습니다.',
-rare:'G/FORE 웹사이트와 매장 전용이라는 매체 설명입니다.',
-check:'코오롱이 국내에서 G/FORE를 판매합니다. 이 가방의 국내 출시 여부를 확인해야 합니다.',u:'https://gfore.com',s:['https://www.golfgetup.com/2027-g-fore-limited-edition-croc-embossed-tour-bag/']}
+st:["2027년을 겨냥한 G/FORE의 한정 투어백입니다. 100% 가죽에 악어 무늬를 눌러 넣었고, 수납 8칸과 6분할 상단, 전용 레인후드를 갖췄습니다. 자수도 25달러를 더하면 넣을 수 있습니다. 장비도 옷만큼 갖춰 보이고 싶은 골퍼를 겨냥했고, G/FORE 웹사이트와 매장에서만 판다고 전해집니다.", "보류한 이유는 코오롱이 국내에서 G/FORE를 판매하고 있어서입니다. 이 가방이 국내에 들어오는지 확인해야 합니다. 가격과 재고, 선수 연관은 확인하지 못했습니다."],u:'https://gfore.com',s:['https://www.golfgetup.com/2027-g-fore-limited-edition-croc-embossed-tour-bag/']}
 ];
 const list=document.getElementById('list');
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
@@ -161,13 +92,12 @@ D.forEach((d,i)=>{
  const a=el('article');
  if(d.img.length){const p=el('div','','pics');d.img.forEach(src=>{const m=el('img');m.src=src;m.alt=d.n;m.loading='lazy';m.onerror=()=>m.remove();p.append(m)});a.append(p)}
  const b=el('div','','body');
- b.append(el('div',(i+1)+' · '+d.tag,'eyebrow'),el('h3',d.t),el('div',d.n+' · '+d.p,'name'),el('p',d.lead,'lead'));
- const dl=el('dl');
- [['왜 특별한가',d.why],['이야기',d.story],['선수 연관',d.player],['희소성과 재고',d.rare],['발행 전 확인할 것',d.check+(d.img.length?'':' (이미지 확인 필요)')]].forEach(([k,v])=>{const r=el('div');r.append(el('dt',k),el('dd',v));dl.append(r)});
+ b.append(el('div',(i+1)+' · '+d.tag,'eyebrow'),el('h3',d.t),el('div',d.n+' · '+d.p,'name'));
+ d.st.forEach(t=>b.append(el('p',t,'story')));
  const l=el('div','','links');l.append(link(d.u,'상품 보기'));d.s.forEach((s,j)=>l.append(link(s,'출처 '+(j+1))));
  const pk=el('div','','pick'),why=el('input');why.placeholder='한 줄 의견 (선택)';
  ['진행','추가 확인','보류','제외'].forEach(v=>{const btn=el('button',v);btn.onclick=()=>{const was=btn.classList.contains('on');pk.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(was){delete picks[i]}else{btn.classList.add('on');picks[i]={v,why}}document.getElementById('count').textContent=Object.keys(picks).length+'개 선택'};pk.append(btn)});
- b.append(dl,l,pk,why);a.append(b);list.append(a);
+ b.append(l,pk,why);a.append(b);list.append(a);
 });
 document.getElementById('copy').onclick=async e=>{
  const text=Object.keys(picks).map(i=>`${+i+1}. ${D[i].n}: ${picks[i].v}${picks[i].why.value?' / '+picks[i].why.value:''}`).join('\n');
