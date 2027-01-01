@@ -6,11 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Celester Lead Board</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f9f8f4;--ink:#26261f;--sub:#6f6f63;--lime:#d6f94a;--soft:#eefbb5;--line:#e6e4da}
+:root{--bg:#f9f8f4;--ink:#26261f;--sub:#6f6f63;--lime:#d6f94a;--soft:#eefbb5;--line:#e6e4da;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Apple SD Gothic Neo",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:980px;padding:8px 15px;font-size:14px;white-space:nowrap}
@@ -31,7 +30,7 @@ aside b{font-size:12px;background:var(--lime);border-radius:980px;padding:0 8px}
 @media(min-width:1100px){aside{transform:none}#burger,#veil{display:none}.wrap{margin-left:264px}}
 main{max-width:860px;margin:0 auto;padding:0 16px 80px}
 .hero{padding:40px 4px 24px;background-image:radial-gradient(#dcd9cc 1px,transparent 1px);background-size:22px 22px}
-h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(34px,7vw,54px);line-height:1.12;margin:10px 0}
+h1{font-family:var(--font);letter-spacing:-.02em;font-size:clamp(34px,7vw,54px);line-height:1.12;margin:10px 0}
 h2{font-size:22px;margin:34px 4px 14px;letter-spacing:-.02em}
 .muted{color:var(--sub);font-size:14.5px}
 .badge{display:inline-block;background:var(--lime);border-radius:980px;padding:3px 13px;font-size:13px;font-weight:600}
@@ -39,7 +38,7 @@ h2{font-size:22px;margin:34px 4px 14px;letter-spacing:-.02em}
 .chips b{margin-left:6px;background:var(--lime);color:var(--ink);border-radius:980px;padding:0 7px;font-size:12px}
 .post{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
 .thumb{width:132px;height:132px;flex:none;border-radius:14px;object-fit:contain;background:#f3f1ea}
-.word{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--ink);color:var(--lime);font-family:"Playfair Display",Georgia,serif;font-size:19px;padding:8px}
+.word{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--ink);color:var(--lime);font-family:var(--font);letter-spacing:-.02em;font-size:19px;padding:8px}
 .eyebrow{display:inline-block;background:var(--soft);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:6px}
 .state{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:12px}
 h3{font-size:19px;line-height:1.4;letter-spacing:-.02em;margin:7px 0 3px}
