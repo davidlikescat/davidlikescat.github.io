@@ -81,9 +81,17 @@ function detail(id){
  const m=el('p');m.style.marginTop='18px';m.append(el('span',x.tag,'eyebrow'));
  art.append(m,el('h1',x.t),el('div',x.n,'name'));
  if(x.warn)art.append(el('div','확인 필요: '+x.warn,'note'));
- if(x.img&&x.img.length){const p=el('div',null,'pics');x.img.forEach(src=>{const g=el('img');g.src=src;g.alt=x.n;g.onerror=()=>g.remove();p.append(g)});art.append(p)}
+ const split=x.type==='lead'&&x.img&&x.img.length>1;
+ const figs=[...(split?x.img.slice(1).map(src=>({src,cap:x.n+' · 상품 사진 (게시 허락 전)',url:x.u})):[]),...(x.figs||[])];
+ if(x.img&&x.img.length){const p=el('div',null,'pics');(split?x.img.slice(0,1):x.img).forEach(src=>{const g=el('img');g.src=src;g.alt=x.n;g.onerror=()=>g.remove();p.append(g)});art.append(p)}
  if(x.credit)art.append(a(x.credit.url,x.credit.text,'credit',true));
- x.st.forEach(t=>art.append(t.startsWith('## ')?el('h2',t.slice(3),'sub'):el('p',t,'story')));
+ const figure=f=>{const g=el('figure'),m=el('img');m.src=f.src;m.alt=f.cap;m.loading='lazy';m.onerror=()=>g.remove();const c=el('figcaption');c.append(a(f.url,f.cap,'',true));g.append(m,c);return g};
+ let head=0;
+ const free=figs.filter(f=>f.at===undefined);
+ const endSection=()=>{const here=figs.filter(f=>f.at===head-1);here.forEach(f=>art.append(figure(f)));if(!here.length&&head>0&&free.length)art.append(figure(free.shift()))};
+ x.st.forEach(t=>{if(t.startsWith('## ')){endSection();head++;art.append(el('h2',t.slice(3),'sub'))}else art.append(el('p',t,'story'))});
+ endSection();
+ [...free,...figs.filter(f=>f.at>=head)].forEach(f=>art.append(figure(f)));
  if(x.pitch){const n=el('section',null,'pitch');n.append(el('h2','편집장 노트'),el('h4','제목 후보'));const u=el('ul');x.pitch.titles.forEach(v=>u.append(el('li',v)));n.append(u,el('h4','이렇게 풀면 좋습니다'),el('p',x.pitch.angle),el('h4','발행 전 확인'),el('p',x.pitch.check));art.append(n)}
  const l=el('div',null,'links');if(x.u)l.append(a(x.u,'상품 보기','',true));x.s.forEach((s,j)=>l.append(a(s,'출처 '+(j+1),'',true)));art.append(l);
  const box=el('div',null,'manage');box.append(el('div','글감 상태','muted'),chips(STAGES,stage(x),null,k=>{set(x.id,'s',k);render(true)}));
