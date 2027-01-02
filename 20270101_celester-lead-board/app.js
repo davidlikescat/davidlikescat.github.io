@@ -112,15 +112,15 @@ function detail(id){
 }
 function draft(){
  view.append(hero('글감 관리','Draft','진행으로 고른 글감이 초안, 발행 예정, 발행으로 옮겨 갑니다.'));
- ['go','draft','sched','pub'].forEach(s=>{
-  const list=ALL.filter(x=>stage(x)===s);
+ ['draft','go','sched','pub'].forEach(s=>{
+  const list=ALL.filter(x=>stage(x)===s||(s==='draft'&&x.draft&&!['go','draft','sched','pub'].includes(stage(x))));
   view.append(el('h2',STAGES[s]+' '+list.length));
   list.sort((p,q)=>((saved[p.id]||{}).d||'9').localeCompare((saved[q.id]||{}).d||'9'));
-  list.forEach(x=>{const p=post(x),d=(saved[x.id]||{}).d;if(d)p.lastChild.append(el('div','발행 예정일 '+d,'name'));view.append(p)});
+  list.forEach(x=>{const p=post(x),d=(saved[x.id]||{}).d,w=(window.DRAFTS||[]).find(v=>v.id===x.draft);
+   if(w){p.href='#d/'+w.id;const b=p.lastChild;b.querySelector('h3').textContent=w.title;b.append(el('span','원고 열기 · 사진 배치 · 본문 '+w.count+'자','eyebrow'))}if(d)p.lastChild.append(el('div','발행 예정일 '+d,'name'));view.append(p)});
   if(!list.length)view.append(el('p','아직 없습니다.','muted'));
  });
- view.append(el('h2','써 둔 원고'));
- (window.DRAFTS||[]).forEach(d=>{const l=a('#d/'+d.id,null,'post'),b=el('div');b.append(el('span','사진 배치 초안','eyebrow'),el('h3',d.title),el('div','본문 '+d.count+'자 · '+d.date+' · 품절 표시 확인 필요','name'));l.append(b);view.append(l)});
+ view.append(el('h2','이전에 만든 원고 페이지'));
  [['1월 2주차 초안 7건','https://davidlikescat.github.io/20261231_celester-jan-week2-preview/'],
   ['노리턴클럽 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-noreturnclub-headcover-sample/','2월 2일 발행 전에 상품 재고를 다시 봐야 합니다.'],
   ['썬마운틴 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-sunmountain-headcover-sample/']]
