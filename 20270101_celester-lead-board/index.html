@@ -82,6 +82,19 @@ button.mini{font-size:12.5px;padding:4px 11px;margin-top:8px;margin-right:6px;co
 .cmt textarea{min-height:64px;background:#fff6e0;border-color:#f0d58a}
 textarea.edit{font-size:16px;line-height:1.8;min-height:80px;overflow:hidden;background:#fff}
 figure.off img{opacity:.25}
+.path{display:flex;margin:14px 0 12px}
+.path button{flex:1;border:0;border-radius:0;margin-left:-8px;padding:12px 6px 12px 14px;font-weight:700;background:#e9e7dd;color:var(--sub);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%)}
+.path button:first-child{margin-left:0;border-radius:10px 0 0 10px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.path button:last-child{border-radius:0 10px 10px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 50%)}
+.path button.past{background:var(--lime);color:var(--ink)}
+.path button.now{background:var(--ink);color:#fff}
+.path button.won{background:#1f9d55;color:#fff}
+.path button.lost{background:#d93025;color:#fff}
+.path button:disabled{cursor:default;opacity:1}
+.state.s-pub{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.state.s-pass{background:#d93025;border-color:#d93025;color:#fff}
+.state.s-review{background:var(--ink);border-color:var(--ink);color:#fff}
+.steps button.primary{margin-top:0}
 </style>
 </head>
 <body>
@@ -92,8 +105,8 @@ figure.off img{opacity:.25}
 <main id="view"></main>
 </div>
 <script>window.WEEKS=[];</script>
-<script src="data/w01.js?v=20270102e"></script>
-<script src="data/drafts.js?v=20270102e"></script>
-<script src="app.js?v=20270102e"></script>
+<script src="data/w01.js?v=20270102f"></script>
+<script src="data/drafts.js?v=20270102f"></script>
+<script src="app.js?v=20270102f"></script>
 </body>
 </html>

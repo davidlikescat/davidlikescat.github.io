@@ -1,4 +1,4 @@
-const STAGES={inbox:'검토 대기',go:'진행',draft:'초안',review:'검수 중',sched:'발행 확정',pub:'발행 완료',check:'추가 확인',hold:'보류',pass:'드랍'};
+const STAGES={inbox:'검토 대기',go:'진행',draft:'초안',review:'검수',pub:'발행',check:'추가 확인',hold:'보류',pass:'드랍'};
 const TYPES={all:'전체',lead:'상품 리드',player:'선수 이야기',tour:'투어·대회'};
 const KEY='celester-lead-state-v2';
 let saved={};
@@ -12,6 +12,7 @@ try{
  }
 }catch(_){}
 (window.DRAFTS||[]).forEach(d=>{const x=ALL.find(v=>v.id===d.lead);if(x){x.def='draft';x.draft=d.id}});
+Object.values(saved).forEach(v=>{if(v&&v.s==='sched')v.s='review'});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}};
 const stage=x=>(saved[x.id]&&saved[x.id].s)||x.def||'inbox';
 const set=(id,k,v)=>{saved[id]=Object.assign({},saved[id],{[k]:v});save()};
@@ -32,7 +33,7 @@ function menu(route){
  s.append(el('h4','Weekly Leads'));
  WEEKS.slice().reverse().forEach(w=>item('#week/'+w.id,w.label,'sub',w.items.filter(x=>stage(x)==='inbox').length));
  s.append(el('h4','글감 관리'));
- item('#draft','Draft','',ALL.filter(x=>['go','draft','review','sched'].includes(stage(x))).length);
+ item('#draft','Draft','',ALL.filter(x=>['go','draft','review'].includes(stage(x))).length);
  item('#backup','백업·옮기기');
 }
 const close=()=>{document.body.classList.remove('open');$('veil').hidden=true};
@@ -44,7 +45,7 @@ function post(x){
  let th;
  if(x.img&&x.img.length){th=el('img',null,x.cover?'thumb cover':'thumb');th.src=x.img[0];th.alt='';th.loading='lazy'}else th=el('div',x.word||TYPES[x.type],'thumb word');
  const t=el('div');
- const m=el('div');m.append(el('span',x.tag,'eyebrow'),el('span',STAGES[stage(x)],'state'));
+ const m=el('div');m.append(el('span',x.tag,'eyebrow'),el('span',STAGES[stage(x)],'state s-'+stage(x)));
  if(x.warn)m.append(flag());
  t.append(m,el('h3',x.t),el('div',x.n,'name'),el('div',x.st.find(t=>!t.startsWith('## ')),'teaser'));
  p.append(th,t);return p;
@@ -113,9 +114,9 @@ function detail(id){
  art.append(n);view.append(art);
 }
 function draft(){
- view.append(hero('글감 관리','Draft','초안 → 검수 중 → 발행 확정 → 발행 완료 순서로 넘깁니다. 내지 않을 글은 드랍합니다.'));
- ['draft','review','sched','go','pub','pass'].forEach(s=>{
-  const list=ALL.filter(x=>(stage(x)===s&&(s!=='pass'||x.draft))||(s==='draft'&&x.draft&&!['go','draft','review','sched','pub','pass'].includes(stage(x))));
+ view.append(hero('글감 관리','Draft','초안 → 검수 → 발행 순서로 넘기고, 내지 않을 글은 드랍합니다.'));
+ ['draft','review','go','pub','pass'].forEach(s=>{
+  const list=ALL.filter(x=>(stage(x)===s&&(s!=='pass'||x.draft))||(s==='draft'&&x.draft&&!['go','draft','review','pub','pass'].includes(stage(x))));
   view.append(el('h2',STAGES[s]+' '+list.length));
   list.sort((p,q)=>((saved[p.id]||{}).d||'9').localeCompare((saved[q.id]||{}).d||'9'));
   list.forEach(x=>{const p=post(x),d=(saved[x.id]||{}).d,w=(window.DRAFTS||[]).find(v=>v.id===x.draft);
@@ -128,7 +129,6 @@ function draft(){
   ['썬마운틴 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-sunmountain-headcover-sample/']]
  .forEach(([t,u,w])=>{const l=a(u,null,'post',true),b=el('div');b.append(el('h3',t));if(w){const n=el('div',null,'note');n.append(flag(),' '+w);b.append(n)}l.append(b);view.append(l)});
 }
-const FLOW=[['draft','초안'],['review','검수 중'],['sched','발행 확정'],['pub','발행 완료']];
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const pipe=async(bytes,T)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
@@ -177,17 +177,25 @@ function draftView(arg){
   }).catch(()=>{bar.textContent='공유 링크를 읽지 못했습니다. 링크가 잘렸는지 확인해 주세요.'});
  }
 
- const flow=el('div',null,'manage'),steps=el('div',null,'steps'),cur=stage(lead);
+ const flow=el('div',null,'manage'),steps=el('div',null,'path'),cur=stage(lead);
  const move=s=>{
-  if((s==='sched'||s==='pub')&&open()&&!confirm('확인 필요 표시가 '+open()+'건 남아 있습니다. 그래도 넘길까요?'))return;
+  if(s==='pub'&&open()&&!confirm('확인 필요 표시가 '+open()+'건 남아 있습니다. 그래도 발행으로 넘길까요?'))return;
   const h=((saved[d.lead]||{}).h||[]).concat([[s,now()]]).slice(-8);
   saved[d.lead]=Object.assign({},saved[d.lead],{s,h});save();render(true);
  };
- FLOW.forEach(([s,n],i)=>{const b=el('button',(i+1)+'. '+n,cur===s?'on':'');b.onclick=()=>move(s);steps.append(b)});
- const drop=el('button','드랍',cur==='pass'?'on':'drop');drop.onclick=()=>move('pass');steps.append(drop);
- const guide={draft:'원고를 읽고 검수를 시작하세요.',review:'고치고 코멘트를 남긴 뒤, 낼지 드랍할지 정해 주세요.',sched:'블로그에 옮겨 올리면 발행 완료를 눌러 주세요.',pub:'발행까지 끝났습니다. 이 글감의 작업은 종료입니다.',pass:'드랍한 원고입니다. 단계를 누르면 되살립니다.'};
- flow.append(el('h2','진행 단계'),steps,el('div',guide[cur]||'단계를 골라 주세요.','muted'));
- const log=(saved[d.lead]||{}).h||[];if(log.length)flow.append(el('div','기록: '+log.map(([s,t])=>STAGES[s]+' '+t).join(' → '),'muted'));
+ const log=(saved[d.lead]||{}).h||[],done=cur==='pub'||cur==='pass',reviewed=cur==='review'||cur==='pub'||log.some(h=>h[0]==='review');
+ const step=(label,cls,fn)=>{const b=el('button',label,cls);if(fn)b.onclick=fn;else b.disabled=true;steps.append(b)};
+ step(cur==='draft'?'초안':'✓ 초안',cur==='draft'?'now':'past',()=>move('draft'));
+ step(cur==='review'?'검수':reviewed?'✓ 검수':'검수',cur==='review'?'now':reviewed?'past':'next',()=>move('review'));
+ step(cur==='pub'?'✓ 발행':cur==='pass'?'✕ 드랍':'발행 / 드랍',cur==='pub'?'won':cur==='pass'?'lost':'next');
+ const act=el('div',null,'steps');
+ const action=(label,cls,s)=>{const b=el('button',label,cls);b.onclick=()=>move(s);act.append(b)};
+ if(cur==='draft'){action('검수 시작 →','primary','review');action('드랍','drop','pass')}
+ else if(cur==='review'){action('발행','primary','pub');action('드랍','drop','pass')}
+ else action('검수로 되돌리기','','review');
+ const guide={draft:'원고를 읽고 검수를 시작하세요.',review:'고치고 코멘트를 남긴 뒤, 발행할지 드랍할지 정해 주세요.',pub:'블로그에 올린 글입니다. 이 글감의 작업은 끝났습니다.',pass:'드랍한 원고입니다. 작업을 끝냅니다.'};
+ flow.append(el('h2','진행 단계'),steps,el('div',guide[cur]||'단계를 골라 주세요.','muted'),act);
+ if(log.length)flow.append(el('div','기록: '+log.filter(h=>STAGES[h[0]]).map(([s,t])=>STAGES[s]+' '+t).join(' → '),'muted'));
  art.append(flow);
 
  const editing=filter.edit===d.id;
