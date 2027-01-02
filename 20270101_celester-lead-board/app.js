@@ -11,6 +11,7 @@ try{
   Object.keys(old).forEach(i=>{saved['w01-p'+String(+i+1).padStart(2,'0')]=old[i]});
  }
 }catch(_){}
+(window.DRAFTS||[]).forEach(d=>{const x=ALL.find(v=>v.id===d.lead);if(x){x.def='draft';x.draft=d.id}});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}};
 const stage=x=>(saved[x.id]&&saved[x.id].s)||x.def||'inbox';
 const set=(id,k,v)=>{saved[id]=Object.assign({},saved[id],{[k]:v});save()};
@@ -104,6 +105,7 @@ function detail(id){
  const note=el('input');note.placeholder='의견이나 메모';note.value=(saved[x.id]&&saved[x.id].m)||'';note.oninput=()=>set(x.id,'m',note.value);
  const day=el('input');day.type='date';day.value=(saved[x.id]&&saved[x.id].d)||'';day.onchange=()=>set(x.id,'d',day.value);
  box.append(note,el('div','발행 예정일','muted'),day);art.append(box);
+ if(x.draft)art.insertBefore(a('#d/'+x.draft,'작성된 초안 보기 →','post'),box);
  const n=el('div',null,'nav2');
  n.append(i>0?a('#p/'+ALL[i-1].id,'← 이전 글','state'):el('span'),i<ALL.length-1?a('#p/'+ALL[i+1].id,'다음 글 →','state'):el('span'));
  art.append(n);view.append(art);
@@ -118,10 +120,27 @@ function draft(){
   if(!list.length)view.append(el('p','아직 없습니다.','muted'));
  });
  view.append(el('h2','써 둔 원고'));
+ (window.DRAFTS||[]).forEach(d=>{const l=a('#d/'+d.id,null,'post'),b=el('div');b.append(el('span','사진 배치 초안','eyebrow'),el('h3',d.title),el('div','본문 '+d.count+'자 · '+d.date+' · 품절 표시 확인 필요','name'));l.append(b);view.append(l)});
  [['1월 2주차 초안 7건','https://davidlikescat.github.io/20261231_celester-jan-week2-preview/'],
   ['노리턴클럽 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-noreturnclub-headcover-sample/','2월 2일 발행 전에 상품 재고를 다시 봐야 합니다.'],
   ['썬마운틴 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-sunmountain-headcover-sample/']]
  .forEach(([t,u,w])=>{const l=a(u,null,'post',true),b=el('div');b.append(el('h3',t));if(w)b.append(el('div','확인 필요: '+w,'note'));l.append(b);view.append(l)});
+}
+function draftView(id){
+ const d=(window.DRAFTS||[]).find(v=>v.id===id);if(!d)return draft();
+ const art=el('article');art.append(a('#draft','← Draft','state'));
+ const m=el('p');m.style.marginTop='18px';m.append(el('span','초안','eyebrow'),el('span','본문 '+d.count+'자 · '+d.date,'state'));
+ art.append(m,el('h1',d.title),el('div','제목 후보: '+d.alts.join(' / '),'name'));
+ d.blocks.forEach(([t,v,c])=>{
+  if(t==='img'){const g=el('figure'),i=el('img');i.src=v;i.alt=c;i.loading='lazy';g.append(i,el('figcaption',c+' · 게시 허락 전 사진'));art.append(g)}
+  else if(t==='note')art.append(el('div',v,'note'));
+  else art.append(el('p',v,'story pre'));
+ });
+ const box=el('section',null,'pitch');box.append(el('h2','발행 전 확인'));const u=el('ul');d.check.forEach(v=>u.append(el('li',v)));box.append(u);art.append(box);
+ const copy=el('button','본문 복사','primary');
+ copy.onclick=async()=>{const text=d.title+'\n\n'+d.blocks.map(([t,v,c])=>t==='p'?v:t==='img'?'[사진: '+c+']':'['+v+']').join('\n\n');
+  try{await navigator.clipboard.writeText(text);copy.textContent='복사했습니다'}catch(_){const o=el('textarea');o.value=text;art.append(o);o.select()}};
+ const l=el('div',null,'links');l.append(a('#p/'+d.lead,'원래 글감 보기'),a(d.src,'출처','',true));art.append(copy,l);view.append(art);
 }
 function backup(){
  view.append(hero('설정','백업·옮기기','상태와 메모는 이 기기의 브라우저에만 저장됩니다. 다른 기기나 다른 사람에게 넘길 때 아래 글을 복사해 붙여 넣으세요.'));
@@ -136,7 +155,7 @@ function backup(){
 function render(keep){
  const y=scrollY,h=location.hash||'#home',[r,arg]=h.slice(1).split('/');
  view.textContent='';
- if(r==='week')week(arg);else if(r==='p')detail(arg);else if(r==='draft')draft();else if(r==='backup')backup();else home();
+ if(r==='week')week(arg);else if(r==='p')detail(arg);else if(r==='draft')draft();else if(r==='d')draftView(arg);else if(r==='backup')backup();else home();
  menu(h);
  scrollTo(0,keep===true?y:0);
 }
