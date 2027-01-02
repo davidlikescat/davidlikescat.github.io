@@ -55,12 +55,18 @@ function chips(map,current,count,pick){
  return c;
 }
 
+const opened=new Set();
 function home(){
  const w=WEEKS[WEEKS.length-1];
  view.append(hero(w.label+' · '+w.range,'Celester Lead Board','골프 상품 글감과 선수, 대회 이야기를 주 단위로 모읍니다. 읽고, 고르고, 초안과 발행까지 관리합니다.'));
  [['player','선수 이야기'],['tour','투어·대회'],['lead','이번 주 추천 상품']].forEach(([k,title])=>{
-  view.append(el('h2',title));
-  w.items.filter(x=>x.type===k&&x.def!=='hold').slice(0,3).forEach(x=>view.append(post(x)));
+  const list=w.items.filter(x=>x.type===k&&x.def!=='hold');
+  view.append(el('h2',title+' '+list.length));
+  const box=el('div');view.append(box);
+  const btn=el('button',null,'loadmore');
+  const fill=()=>{box.textContent='';(opened.has(k)?list:list.slice(0,3)).forEach(x=>box.append(post(x)));btn.textContent=opened.has(k)?'접기':'더보기 (+'+(list.length-3)+')'};
+  btn.onclick=()=>{const was=opened.delete(k);if(!was)opened.add(k);fill();if(was)box.previousSibling.scrollIntoView({block:'start'})};
+  fill();if(list.length>3)view.append(btn);
  });
  const more=a('#week/'+w.id,w.label+' 전체 보기','post');view.append(more);
 }
