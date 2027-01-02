@@ -1,4 +1,4 @@
-const STAGES={inbox:'검토 대기',go:'진행',draft:'초안',sched:'발행 예정',pub:'발행',check:'추가 확인',hold:'보류',pass:'제외'};
+const STAGES={inbox:'검토 대기',go:'진행',draft:'초안',review:'검수 중',sched:'발행 확정',pub:'발행 완료',check:'추가 확인',hold:'보류',pass:'드랍'};
 const TYPES={all:'전체',lead:'상품 리드',player:'선수 이야기',tour:'투어·대회'};
 const KEY='celester-lead-state-v2';
 let saved={};
@@ -32,7 +32,7 @@ function menu(route){
  s.append(el('h4','Weekly Leads'));
  WEEKS.slice().reverse().forEach(w=>item('#week/'+w.id,w.label,'sub',w.items.filter(x=>stage(x)==='inbox').length));
  s.append(el('h4','글감 관리'));
- item('#draft','Draft','',ALL.filter(x=>['go','draft','sched'].includes(stage(x))).length);
+ item('#draft','Draft','',ALL.filter(x=>['go','draft','review','sched'].includes(stage(x))).length);
  item('#backup','백업·옮기기');
 }
 const close=()=>{document.body.classList.remove('open');$('veil').hidden=true};
@@ -113,9 +113,9 @@ function detail(id){
  art.append(n);view.append(art);
 }
 function draft(){
- view.append(hero('글감 관리','Draft','진행으로 고른 글감이 초안, 발행 예정, 발행으로 옮겨 갑니다.'));
- ['draft','go','sched','pub'].forEach(s=>{
-  const list=ALL.filter(x=>stage(x)===s||(s==='draft'&&x.draft&&!['go','draft','sched','pub'].includes(stage(x))));
+ view.append(hero('글감 관리','Draft','초안 → 검수 중 → 발행 확정 → 발행 완료 순서로 넘깁니다. 내지 않을 글은 드랍합니다.'));
+ ['draft','review','sched','go','pub','pass'].forEach(s=>{
+  const list=ALL.filter(x=>(stage(x)===s&&(s!=='pass'||x.draft))||(s==='draft'&&x.draft&&!['go','draft','review','sched','pub','pass'].includes(stage(x))));
   view.append(el('h2',STAGES[s]+' '+list.length));
   list.sort((p,q)=>((saved[p.id]||{}).d||'9').localeCompare((saved[q.id]||{}).d||'9'));
   list.forEach(x=>{const p=post(x),d=(saved[x.id]||{}).d,w=(window.DRAFTS||[]).find(v=>v.id===x.draft);
@@ -128,24 +128,116 @@ function draft(){
   ['썬마운틴 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-sunmountain-headcover-sample/']]
  .forEach(([t,u,w])=>{const l=a(u,null,'post',true),b=el('div');b.append(el('h3',t));if(w){const n=el('div',null,'note');n.append(flag(),' '+w);b.append(n)}l.append(b);view.append(l)});
 }
-function draftView(id){
+const FLOW=[['draft','초안'],['review','검수 중'],['sched','발행 확정'],['pub','발행 완료']];
+const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const pipe=async(bytes,T)=>new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new T('deflate-raw'))).arrayBuffer());
+const pack=async o=>{const raw=new TextEncoder().encode(JSON.stringify(o));return window.CompressionStream?'z'+b64(await pipe(raw,CompressionStream)):'p'+b64(raw)};
+const unpack=async s=>{let u=unb64(s.slice(1));if(s[0]==='z')u=await pipe(u,DecompressionStream);return JSON.parse(new TextDecoder().decode(u))};
+const now=()=>{const t=new Date(),z=n=>String(n).padStart(2,'0');return (t.getMonth()+1)+'/'+t.getDate()+' '+z(t.getHours())+':'+z(t.getMinutes())};
+const strmap=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([,v])=>typeof v==='string'||v===true));
+
+function draftView(arg){
+ const [id,query]=String(arg||'').split('?');
  const d=(window.DRAFTS||[]).find(v=>v.id===id);if(!d)return draft();
+ const lead=ALL.find(v=>v.id===d.lead);
+ const S=()=>saved[d.id]||{};
+ const title=()=>S().t||d.title;
+ const text=i=>(S().e||{})[i]??d.blocks[i][1];
+ const note=i=>(S().c||{})[i]||'';
+ const hidden=i=>!!(S().x||{})[i];
+ const put=(k,i,v)=>{const o=Object.assign({},S()[k]);if(v===''||v===false)delete o[i];else o[i]=v;set(d.id,k,o)};
+ const body=()=>d.blocks.map((b,i)=>b[0]==='p'&&!hidden(i)?text(i):'').filter(Boolean);
+ const length=()=>{const t=body().join('\n');const end=t.indexOf('해외 구매대행 주문 방법');return (end<0?t:t.slice(0,end)).replace(/ ?\[확인 필요[^\]]*\]/g,'').trim().length};
+ const open=()=>body().join('\n').split('[확인 필요').length-1;
+ const report=()=>{
+  const out=['[셀레스터 초안 검수] '+title(),'상태: '+STAGES[stage(lead)]+' · 본문 '+length()+'자 · 확인 필요 '+open()+'건',''];
+  d.blocks.forEach(([t,v,c],i)=>{
+   if(t==='p'&&!hidden(i))out.push(text(i));
+   else if(t==='img')out.push(hidden(i)?'(사진 빼기: '+c+')':'[사진: '+c+']\n'+v);
+   if(note(i))out.push('  >> 코멘트: '+note(i));
+   out.push('');
+  });
+  if(S().m)out.push('[전체 의견]',S().m);
+  return out.join('\n').replace(/\n{3,}/g,'\n\n');
+ };
+
  const art=el('article');art.append(a('#draft','← Draft','state'));
- const m=el('p');m.style.marginTop='18px';m.append(el('span','초안','eyebrow'),el('span','본문 '+d.count+'자 · '+d.date,'state'));
- art.append(m,el('h1',d.title),el('div','제목 후보: '+d.alts.join(' / '),'name'));
- d.blocks.forEach(([t,v,c])=>{
-  if(t==='img'){const g=el('figure'),i=el('img');i.src=v;i.alt=c;i.loading='lazy';g.append(i,el('figcaption',c+' · 게시 허락 전 사진'));art.append(g)}
-  else if(t==='note')art.append(el('div',v,'note'));
-  else art.append(flagged('p',v,'story pre'));
+
+ if(query&&query.startsWith('x=')){
+  const bar=el('div','공유받은 수정본을 확인하는 중입니다.','note');art.append(bar);
+  unpack(query.slice(2)).then(p=>{
+   if(!p||p.id!==d.id)throw 0;
+   bar.textContent='';bar.append(el('div','수정본을 받았습니다'+(STAGES[p.s]?' · 보낸 상태: '+STAGES[p.s]:'')+'. 불러오면 이 기기의 수정 내용을 덮어씁니다.'));
+   const ok=el('button','수정본 불러오기','primary'),no=el('button','무시하기','primary');no.style.marginLeft='8px';
+   ok.onclick=()=>{const v=p.v||{};saved[d.id]={t:typeof v.t==='string'?v.t:'',e:strmap(v.e),c:strmap(v.c),x:strmap(v.x),m:typeof v.m==='string'?v.m:''};
+    if(STAGES[p.s])saved[d.lead]=Object.assign({},saved[d.lead],{s:p.s});save();location.hash='#d/'+d.id};
+   no.onclick=()=>{location.hash='#d/'+d.id};
+   bar.append(ok,no);
+  }).catch(()=>{bar.textContent='공유 링크를 읽지 못했습니다. 링크가 잘렸는지 확인해 주세요.'});
+ }
+
+ const flow=el('div',null,'manage'),steps=el('div',null,'steps'),cur=stage(lead);
+ const move=s=>{
+  if((s==='sched'||s==='pub')&&open()&&!confirm('확인 필요 표시가 '+open()+'건 남아 있습니다. 그래도 넘길까요?'))return;
+  const h=((saved[d.lead]||{}).h||[]).concat([[s,now()]]).slice(-8);
+  saved[d.lead]=Object.assign({},saved[d.lead],{s,h});save();render(true);
+ };
+ FLOW.forEach(([s,n],i)=>{const b=el('button',(i+1)+'. '+n,cur===s?'on':'');b.onclick=()=>move(s);steps.append(b)});
+ const drop=el('button','드랍',cur==='pass'?'on':'drop');drop.onclick=()=>move('pass');steps.append(drop);
+ const guide={draft:'원고를 읽고 검수를 시작하세요.',review:'고치고 코멘트를 남긴 뒤, 낼지 드랍할지 정해 주세요.',sched:'블로그에 옮겨 올리면 발행 완료를 눌러 주세요.',pub:'발행까지 끝났습니다. 이 글감의 작업은 종료입니다.',pass:'드랍한 원고입니다. 단계를 누르면 되살립니다.'};
+ flow.append(el('h2','진행 단계'),steps,el('div',guide[cur]||'단계를 골라 주세요.','muted'));
+ const log=(saved[d.lead]||{}).h||[];if(log.length)flow.append(el('div','기록: '+log.map(([s,t])=>STAGES[s]+' '+t).join(' → '),'muted'));
+ art.append(flow);
+
+ const editing=filter.edit===d.id;
+ const head=el('p');head.style.marginTop='18px';
+ const count=el('span',null,'state');const recount=()=>{count.textContent='본문 '+length()+'자 · '+d.date};recount();
+ head.append(el('span',STAGES[cur]||'초안','eyebrow'),count);art.append(head);
+ const toggle=el('button',editing?'편집 마치기':'본문 편집',editing?'on':'');toggle.onclick=()=>{filter.edit=editing?null:d.id;render(true)};art.append(toggle);
+
+ const area=(value,onInput)=>{const t=el('textarea',null,'edit');t.value=value;const fit=()=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'};t.oninput=()=>{onInput(t.value);fit()};setTimeout(fit);return t};
+ const commentBox=(i,label)=>{
+  const w=el('div',null,'cmt');
+  const show=()=>{w.textContent='';const t=el('textarea');t.placeholder=label+'에 남길 코멘트';t.value=note(i);t.oninput=()=>put('c',i,t.value);w.append(t)};
+  if(note(i))show();else{const b=el('button','+ '+label+' 코멘트','mini');b.onclick=()=>{show();w.firstChild.focus()};w.append(b)}
+  return w;
+ };
+ if(editing){const t=el('input');t.value=title();t.oninput=()=>set(d.id,'t',t.value);art.append(t)}
+ else art.append(el('h1',title()));
+ art.append(el('div','제목 후보: '+d.alts.join(' / '),'name'));
+
+ d.blocks.forEach(([t,v,c],i)=>{
+  if(t==='img'){
+   const g=el('figure',null,hidden(i)?'off':''),m=el('img');m.src=v;m.alt=c;m.loading='lazy';g.append(m,el('figcaption',c+' · 게시 허락 전 사진'+(hidden(i)?' · 빼기로 표시함':'')));
+   const out=el('button',hidden(i)?'사진 다시 넣기':'사진 빼기','mini');out.onclick=()=>{put('x',i,!hidden(i));render(true)};
+   art.append(g,out,commentBox(i,'사진'));
+  }else if(t==='p'){
+   art.append(editing?area(text(i),val=>{put('e',i,val===v?'':val);recount()}):flagged('p',text(i),'story pre'),commentBox(i,'문단'));
+  }else art.append(el('div',v,'note'));
  });
+ if(editing){const undo=el('button','원본으로 되돌리기','mini');undo.onclick=()=>{if(!confirm('고친 본문과 제목을 원본으로 되돌릴까요? 코멘트는 남습니다.'))return;set(d.id,'e',{});set(d.id,'t','');render(true)};art.append(undo)}
+
  const box=el('section',null,'pitch');const hh=el('h2','발행 전 ');hh.append(flag());box.append(hh);const u=el('ul');d.check.forEach(v=>u.append(el('li',v)));box.append(u);art.append(box);
- const copy=el('button','본문 복사','primary');
- copy.onclick=async()=>{const text=d.title+'\n\n'+d.blocks.map(([t,v,c])=>t==='p'?v:t==='img'?'[사진: '+c+']':'['+v+']').join('\n\n');
-  try{await navigator.clipboard.writeText(text);copy.textContent='복사했습니다'}catch(_){const o=el('textarea');o.value=text;art.append(o);o.select()}};
- const l=el('div',null,'links');l.append(a('#p/'+d.lead,'원래 글감 보기'),a(d.src,'출처','',true));const op=el('div',null,'manage'),ta=el('textarea');op.append(el('h2','편집장 의견'),el('div','제목, 고칠 문장, 빼거나 더할 내용을 한꺼번에 적어 주세요. 이 기기에 자동 저장됩니다.','muted'));
- ta.value=(saved[d.id]&&saved[d.id].m)||'';ta.placeholder='의견을 적어 주세요';ta.oninput=()=>set(d.id,'m',ta.value);
- const send=el('button','의견 복사','primary');send.onclick=async()=>{if(!ta.value.trim()){send.textContent='의견을 먼저 적어 주세요';return}try{await navigator.clipboard.writeText('[초안 의견] '+d.title+'\n'+ta.value);send.textContent='복사했습니다'}catch(_){ta.select()}};
- op.append(ta,send);art.append(copy,op,l);view.append(art);
+
+ const op=el('div',null,'manage'),ta=el('textarea');op.append(el('h2','편집장 의견'),el('div','전체에 대한 의견을 적어 주세요. 이 기기에 자동 저장됩니다.','muted'));
+ ta.value=S().m||'';ta.placeholder='의견을 적어 주세요';ta.oninput=()=>set(d.id,'m',ta.value);op.append(ta);art.append(op);
+
+ const share=el('div',null,'manage');share.append(el('h2','보내기'),el('div','본문, 사진 주소, 코멘트를 함께 보냅니다. 상대가 이어서 고치려면 수정본 링크를 보내 주세요.','muted'));
+ const row=el('div',null,'steps'),msg=el('div','', 'muted');
+ const clip=async(v,ok)=>{try{await navigator.clipboard.writeText(v);msg.textContent=ok}catch(_){const t=el('textarea');t.value=v;share.append(t);t.select();msg.textContent='아래 글을 길게 눌러 복사해 주세요.'}};
+ const btn=(label,fn,cls)=>{const b=el('button',label,cls);b.onclick=fn;row.append(b)};
+ const link=async()=>location.origin+location.pathname+'#d/'+d.id+'?x='+await pack({id:d.id,s:stage(lead),v:S()});
+ btn('공유하기',async()=>{const v=report();if(navigator.share){try{await navigator.share({title:title(),text:v})}catch(_){}}else clip(v,'복사했습니다. 붙여 넣어 보내 주세요.')},'primary');
+ btn('메일로 보내기',()=>{location.href='mailto:?subject='+encodeURIComponent('[셀레스터 초안 검수] '+title())+'&body='+encodeURIComponent(report())});
+ btn('수정본 링크 복사',async()=>{
+  const ok='링크를 복사했습니다. 받은 사람이 열면 수정본을 불러올 수 있습니다.';
+  try{await navigator.clipboard.write([new ClipboardItem({'text/plain':link().then(v=>new Blob([v],{type:'text/plain'}))})]);msg.textContent=ok}
+  catch(_){clip(await link(),ok)}
+ });
+ btn('내용 복사',()=>clip(report(),'복사했습니다.'));
+ share.append(row,msg);art.append(share);
+ const l=el('div',null,'links');l.append(a('#p/'+d.lead,'원래 글감 보기'),a(d.src,'출처','',true));art.append(l);view.append(art);
 }
 function backup(){
  view.append(hero('설정','백업·옮기기','상태와 메모는 이 기기의 브라우저에만 저장됩니다. 다른 기기나 다른 사람에게 넘길 때 아래 글을 복사해 붙여 넣으세요.'));
