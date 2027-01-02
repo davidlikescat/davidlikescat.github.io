@@ -142,7 +142,10 @@ function draftView(id){
  const copy=el('button','본문 복사','primary');
  copy.onclick=async()=>{const text=d.title+'\n\n'+d.blocks.map(([t,v,c])=>t==='p'?v:t==='img'?'[사진: '+c+']':'['+v+']').join('\n\n');
   try{await navigator.clipboard.writeText(text);copy.textContent='복사했습니다'}catch(_){const o=el('textarea');o.value=text;art.append(o);o.select()}};
- const l=el('div',null,'links');l.append(a('#p/'+d.lead,'원래 글감 보기'),a(d.src,'출처','',true));art.append(copy,l);view.append(art);
+ const l=el('div',null,'links');l.append(a('#p/'+d.lead,'원래 글감 보기'),a(d.src,'출처','',true));const op=el('div',null,'manage'),ta=el('textarea');op.append(el('h2','편집장 의견'),el('div','제목, 고칠 문장, 빼거나 더할 내용을 한꺼번에 적어 주세요. 이 기기에 자동 저장됩니다.','muted'));
+ ta.value=(saved[d.id]&&saved[d.id].m)||'';ta.placeholder='의견을 적어 주세요';ta.oninput=()=>set(d.id,'m',ta.value);
+ const send=el('button','의견 복사','primary');send.onclick=async()=>{if(!ta.value.trim()){send.textContent='의견을 먼저 적어 주세요';return}try{await navigator.clipboard.writeText('[초안 의견] '+d.title+'\n'+ta.value);send.textContent='복사했습니다'}catch(_){ta.select()}};
+ op.append(ta,send);art.append(copy,op,l);view.append(art);
 }
 function backup(){
  view.append(hero('설정','백업·옮기기','상태와 메모는 이 기기의 브라우저에만 저장됩니다. 다른 기기나 다른 사람에게 넘길 때 아래 글을 복사해 붙여 넣으세요.'));
@@ -151,7 +154,7 @@ function backup(){
  const inp=el('textarea');inp.placeholder='받은 글을 여기에 붙여 넣기';
  const load=el('button','가져오기 (같은 글감은 덮어씀)','primary');
  load.onclick=()=>{try{const v=JSON.parse(inp.value);if(!v||typeof v!=='object'||Array.isArray(v))throw 0;
-  Object.keys(v).forEach(k=>{if(ALL.some(x=>x.id===k))saved[k]=v[k]});save();render(true);load.textContent='가져왔습니다'}catch(_){load.textContent='형식이 맞지 않습니다'}};
+  Object.keys(v).forEach(k=>{if(ALL.some(x=>x.id===k)||(window.DRAFTS||[]).some(x=>x.id===k))saved[k]=v[k]});save();render(true);load.textContent='가져왔습니다'}catch(_){load.textContent='형식이 맞지 않습니다'}};
  view.append(el('h2','내보내기'),out,copy,el('h2','가져오기'),inp,load);
 }
 function render(keep){
