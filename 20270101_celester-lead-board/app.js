@@ -20,6 +20,8 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const a=(href,text,cls,out)=>{const e=el('a',text,cls);e.href=href;if(out){e.target='_blank';e.rel='noopener'}return e};
 const view=$('view');
+const flag=t=>el('span',t||'확인 필요','flag');
+const flagged=(tag,text,cls)=>{const e=el(tag,null,cls);text.split(/(\[확인 필요[^\]]*\])/).forEach(s=>{if(!s)return;e.append(s.startsWith('[확인 필요')?flag(s.slice(1,-1)):document.createTextNode(s))});return e};
 const filter={type:'all',stage:'all'};
 
 function menu(route){
@@ -43,7 +45,7 @@ function post(x){
  if(x.img&&x.img.length){th=el('img',null,x.cover?'thumb cover':'thumb');th.src=x.img[0];th.alt='';th.loading='lazy'}else th=el('div',x.word||TYPES[x.type],'thumb word');
  const t=el('div');
  const m=el('div');m.append(el('span',x.tag,'eyebrow'),el('span',STAGES[stage(x)],'state'));
- if(x.warn)m.append(el('span','확인 필요','eyebrow warn'));
+ if(x.warn)m.append(flag());
  t.append(m,el('h3',x.t),el('div',x.n,'name'),el('div',x.st.find(t=>!t.startsWith('## ')),'teaser'));
  p.append(th,t);return p;
 }
@@ -87,7 +89,7 @@ function detail(id){
  art.append(a('#week/'+w.id,'← '+w.label,'state'));
  const m=el('p');m.style.marginTop='18px';m.append(el('span',x.tag,'eyebrow'));
  art.append(m,el('h1',x.t),el('div',x.n,'name'));
- if(x.warn)art.append(el('div','확인 필요: '+x.warn,'note'));
+ if(x.warn){const n=el('div',null,'note');n.append(flag(),' '+x.warn);art.append(n)}
  const split=x.type==='lead'&&x.img&&x.img.length>1;
  const figs=[...(split?x.img.slice(1).map(src=>({src,cap:x.n+' · 상품 사진 (게시 허락 전)',url:x.u})):[]),...(x.figs||[])];
  if(x.img&&x.img.length){const p=el('div',null,'pics');(split?x.img.slice(0,1):x.img).forEach(src=>{const g=el('img');g.src=src;g.alt=x.n;g.onerror=()=>g.remove();p.append(g)});art.append(p)}
@@ -117,14 +119,14 @@ function draft(){
   view.append(el('h2',STAGES[s]+' '+list.length));
   list.sort((p,q)=>((saved[p.id]||{}).d||'9').localeCompare((saved[q.id]||{}).d||'9'));
   list.forEach(x=>{const p=post(x),d=(saved[x.id]||{}).d,w=(window.DRAFTS||[]).find(v=>v.id===x.draft);
-   if(w){p.href='#d/'+w.id;const b=p.lastChild;b.querySelector('h3').textContent=w.title;b.append(el('span','원고 열기 · 사진 배치 · 본문 '+w.count+'자','eyebrow'))}if(d)p.lastChild.append(el('div','발행 예정일 '+d,'name'));view.append(p)});
+   if(w){p.href='#d/'+w.id;const b=p.lastChild;b.querySelector('h3').textContent=w.title;b.append(el('span','원고 열기 · 사진 배치 · 본문 '+w.count+'자','eyebrow'),flag())}if(d)p.lastChild.append(el('div','발행 예정일 '+d,'name'));view.append(p)});
   if(!list.length)view.append(el('p','아직 없습니다.','muted'));
  });
  view.append(el('h2','이전에 만든 원고 페이지'));
  [['1월 2주차 초안 7건','https://davidlikescat.github.io/20261231_celester-jan-week2-preview/'],
   ['노리턴클럽 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-noreturnclub-headcover-sample/','2월 2일 발행 전에 상품 재고를 다시 봐야 합니다.'],
   ['썬마운틴 헤드커버 샘플','https://davidlikescat.github.io/20270101_celester-sunmountain-headcover-sample/']]
- .forEach(([t,u,w])=>{const l=a(u,null,'post',true),b=el('div');b.append(el('h3',t));if(w)b.append(el('div','확인 필요: '+w,'note'));l.append(b);view.append(l)});
+ .forEach(([t,u,w])=>{const l=a(u,null,'post',true),b=el('div');b.append(el('h3',t));if(w){const n=el('div',null,'note');n.append(flag(),' '+w);b.append(n)}l.append(b);view.append(l)});
 }
 function draftView(id){
  const d=(window.DRAFTS||[]).find(v=>v.id===id);if(!d)return draft();
@@ -134,9 +136,9 @@ function draftView(id){
  d.blocks.forEach(([t,v,c])=>{
   if(t==='img'){const g=el('figure'),i=el('img');i.src=v;i.alt=c;i.loading='lazy';g.append(i,el('figcaption',c+' · 게시 허락 전 사진'));art.append(g)}
   else if(t==='note')art.append(el('div',v,'note'));
-  else art.append(el('p',v,'story pre'));
+  else art.append(flagged('p',v,'story pre'));
  });
- const box=el('section',null,'pitch');box.append(el('h2','발행 전 확인'));const u=el('ul');d.check.forEach(v=>u.append(el('li',v)));box.append(u);art.append(box);
+ const box=el('section',null,'pitch');const hh=el('h2','발행 전 ');hh.append(flag());box.append(hh);const u=el('ul');d.check.forEach(v=>u.append(el('li',v)));box.append(u);art.append(box);
  const copy=el('button','본문 복사','primary');
  copy.onclick=async()=>{const text=d.title+'\n\n'+d.blocks.map(([t,v,c])=>t==='p'?v:t==='img'?'[사진: '+c+']':'['+v+']').join('\n\n');
   try{await navigator.clipboard.writeText(text);copy.textContent='복사했습니다'}catch(_){const o=el('textarea');o.value=text;art.append(o);o.select()}};
