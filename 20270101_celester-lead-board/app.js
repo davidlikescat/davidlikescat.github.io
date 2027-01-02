@@ -1,4 +1,4 @@
-const STAGES={inbox:'검토 대기',go:'진행',draft:'초안',review:'검수',pub:'발행',check:'추가 확인',hold:'보류',pass:'드랍'};
+const STAGES={inbox:'검토 대기',draft:'초안',review:'검수',pub:'발행',hold:'보류',pass:'드랍'};
 const TYPES={all:'전체',lead:'상품 리드',player:'선수 이야기',tour:'투어·대회'};
 const KEY='celester-lead-state-v2';
 let saved={};
@@ -12,7 +12,7 @@ try{
  }
 }catch(_){}
 (window.DRAFTS||[]).forEach(d=>{const x=ALL.find(v=>v.id===d.lead);if(x){x.def='draft';x.draft=d.id}});
-Object.values(saved).forEach(v=>{if(v&&v.s==='sched')v.s='review'});
+Object.values(saved).forEach(v=>{if(v&&v.s==='sched')v.s='review';if(v&&v.s==='go')v.s='draft';if(v&&v.s==='check')v.s='hold'});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(_){}};
 const stage=x=>(saved[x.id]&&saved[x.id].s)||x.def||'inbox';
 const set=(id,k,v)=>{saved[id]=Object.assign({},saved[id],{[k]:v});save()};
@@ -33,7 +33,7 @@ function menu(route){
  s.append(el('h4','Weekly Leads'));
  WEEKS.slice().reverse().forEach(w=>item('#week/'+w.id,w.label,'sub',w.items.filter(x=>stage(x)==='inbox').length));
  s.append(el('h4','글감 관리'));
- item('#draft','Draft','',ALL.filter(x=>['go','draft','review'].includes(stage(x))).length);
+ item('#draft','Draft','',ALL.filter(x=>['draft','review'].includes(stage(x))).length);
  item('#backup','백업·옮기기');
 }
 const close=()=>{document.body.classList.remove('open');$('veil').hidden=true};
@@ -104,10 +104,19 @@ function detail(id){
  [...free,...figs.filter(f=>f.at>=head)].forEach(f=>art.append(figure(f)));
  if(x.pitch){const n=el('section',null,'pitch');n.append(el('h2','편집장 노트'),el('h4','제목 후보'));const u=el('ul');x.pitch.titles.forEach(v=>u.append(el('li',v)));n.append(u,el('h4','이렇게 풀면 좋습니다'),el('p',x.pitch.angle),el('h4','발행 전 확인'),el('p',x.pitch.check));art.append(n)}
  const l=el('div',null,'links');if(x.u)l.append(a(x.u,'상품 보기','',true));x.s.forEach((s,j)=>l.append(a(s,'출처 '+(j+1),'',true)));art.append(l);
- const box=el('div',null,'manage');box.append(el('div','글감 상태','muted'),chips(STAGES,stage(x),null,k=>{set(x.id,'s',k);render(true)}));
+ const box=el('div',null,'manage'),cur=stage(x),row=el('div',null,'steps');
+ const go=(label,cls,s)=>{const b=el('button',label,cls);b.onclick=()=>{saved[x.id]=Object.assign({},saved[x.id],{s,back:s==='inbox'});save();render(true)};row.append(b)};
+ if(['draft','review','pub'].includes(cur)){
+  box.append(el('h2','Draft 메뉴로 넘긴 글감'),el('div','지금 단계: '+STAGES[cur]+(x.draft?'':' · 원고 작성 전'),'muted'));
+  row.append(a(x.draft?'#d/'+x.draft:'#draft','Draft에서 보기 →','btn primary'));go('글감으로 되돌리기','','inbox');
+ }else{
+  box.append(el('h2','이 글감을 어떻게 할까요'),el('div',cur==='inbox'?'초안으로 넘기면 Draft 메뉴로 이동합니다.':STAGES[cur]+' 상태입니다. 같은 버튼을 다시 누르면 풀립니다.','muted'));
+  go('초안으로 넘기기 →','primary','draft');
+  go('보류',cur==='hold'?'on':'',cur==='hold'?'inbox':'hold');
+  go('드랍',cur==='pass'?'on':'drop',cur==='pass'?'inbox':'pass');
+ }
  const note=el('input');note.placeholder='의견이나 메모';note.value=(saved[x.id]&&saved[x.id].m)||'';note.oninput=()=>set(x.id,'m',note.value);
- const day=el('input');day.type='date';day.value=(saved[x.id]&&saved[x.id].d)||'';day.onchange=()=>set(x.id,'d',day.value);
- box.append(note,el('div','발행 예정일','muted'),day);art.append(box);
+ box.append(row,note);art.append(box);
  if(x.draft)art.insertBefore(a('#d/'+x.draft,'작성된 초안 보기 →','post'),box);
  const n=el('div',null,'nav2');
  n.append(i>0?a('#p/'+ALL[i-1].id,'← 이전 글','state'):el('span'),i<ALL.length-1?a('#p/'+ALL[i+1].id,'다음 글 →','state'):el('span'));
@@ -115,12 +124,11 @@ function detail(id){
 }
 function draft(){
  view.append(hero('글감 관리','Draft','초안 → 검수 → 발행 순서로 넘기고, 내지 않을 글은 드랍합니다.'));
- ['draft','review','go','pub','pass'].forEach(s=>{
-  const list=ALL.filter(x=>(stage(x)===s&&(s!=='pass'||x.draft))||(s==='draft'&&x.draft&&!['go','draft','review','pub','pass'].includes(stage(x))));
+ ['draft','review','pub','pass'].forEach(s=>{
+  const list=ALL.filter(x=>(stage(x)===s&&(s!=='pass'||x.draft))||(s==='draft'&&x.draft&&stage(x)==='inbox'&&!(saved[x.id]||{}).back));
   view.append(el('h2',STAGES[s]+' '+list.length));
-  list.sort((p,q)=>((saved[p.id]||{}).d||'9').localeCompare((saved[q.id]||{}).d||'9'));
-  list.forEach(x=>{const p=post(x),d=(saved[x.id]||{}).d,w=(window.DRAFTS||[]).find(v=>v.id===x.draft);
-   if(w){p.href='#d/'+w.id;const b=p.lastChild;b.querySelector('h3').textContent=w.title;b.append(el('span','원고 열기 · 사진 배치 · 본문 '+w.count+'자','eyebrow'),flag())}if(d)p.lastChild.append(el('div','발행 예정일 '+d,'name'));view.append(p)});
+  list.forEach(x=>{const p=post(x),w=(window.DRAFTS||[]).find(v=>v.id===x.draft);
+   if(w){p.href='#d/'+w.id;const b=p.lastChild;b.querySelector('h3').textContent=w.title;b.append(el('span','원고 열기 · 사진 배치 · 본문 '+w.count+'자','eyebrow'),flag())}if(!w&&s!=='pass')p.lastChild.append(el('span','원고 작성 전','state'));view.append(p)});
   if(!list.length)view.append(el('p','아직 없습니다.','muted'));
  });
  view.append(el('h2','이전에 만든 원고 페이지'));
